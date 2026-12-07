@@ -21,6 +21,8 @@ import { desafios, Desafio } from "./data/desafios";
 import { jogosOnlineLista, Jogo } from "./data/jogos";
 import { JogoForca } from "./components/JogoForca";
 import { FaqModal } from "./components/FaqModal";
+import { PWAInstallButton } from "./components/PWAInstallButton";
+import { OfflineIndicator } from "./components/OfflineIndicator";
 
 export default function App() {
   // --- ESTADOS ---
@@ -340,6 +342,7 @@ export default function App() {
               >
                 Entrar no Ateliê! 🖌️
               </button>
+              <PWAInstallButton variant="splash" />
             </div>
           ) : (
             /* Botão para pular o vídeo - Resolução da maior reclamação do usuário */
@@ -407,6 +410,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3 mt-8">
+            <PWAInstallButton variant="home" />
             <button 
               type="button"
               className="px-5 py-2.5 rounded-2xl bg-white/90 border-2 border-white text-[#001858] font-bold text-sm shadow-md hover:bg-white active:scale-98 transition flex items-center gap-2 cursor-pointer"
@@ -723,14 +727,25 @@ export default function App() {
             <ArrowLeft size={22} />
           </button>
 
-          {/* Botão flutuante para atualizar o app Candinho */}
-          <button 
-            className="absolute top-4 right-4 z-50 bg-[#ffde59] hover:bg-[#ffe066] active:scale-95 text-[#001858] p-3 rounded-full font-bold shadow-lg transition flex items-center justify-center cursor-pointer border-2 border-white"
-            onClick={recarregarWebView}
-            title="Atualizar Candinho"
-          >
-            <RotateCw size={22} />
-          </button>
+          {/* Botões flutuantes para atualizar ou abrir o Candinho diretamente no navegador */}
+          <div className="absolute top-4 right-4 z-50 flex items-center gap-2">
+            <a
+              href="https://candinho-20.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-white/95 hover:bg-white active:scale-95 text-[#001858] p-3 rounded-full font-bold shadow-lg transition flex items-center justify-center cursor-pointer border-2 border-white"
+              title="Abrir Candinho em tela direta (caso o microfone esteja bloqueado)"
+            >
+              <ExternalLink size={20} />
+            </a>
+            <button 
+              className="bg-[#ffde59] hover:bg-[#ffe066] active:scale-95 text-[#001858] p-3 rounded-full font-bold shadow-lg transition flex items-center justify-center cursor-pointer border-2 border-white"
+              onClick={recarregarWebView}
+              title="Atualizar Candinho"
+            >
+              <RotateCw size={22} />
+            </button>
+          </div>
 
           <div className="absolute inset-0 w-full h-full bg-white">
             {activeScreen === "webviewScreen" && activeWebViewType === "candinhoportinari" && (
@@ -739,7 +754,7 @@ export default function App() {
                 id="webviewFrame" 
                 src={`https://candinho-20.vercel.app/?v=${webViewKey}`} 
                 className="w-full h-full border-none"
-                allow="microphone; camera; autoplay; clipboard-write; fullscreen; speaker-selection"
+                allow="microphone *; camera *; autoplay *; clipboard-write *; fullscreen *; speaker-selection *"
                 allowFullScreen
               />
             )}
@@ -749,6 +764,9 @@ export default function App() {
 
       {/* Modal FAQ & Sobre o Projeto */}
       <FaqModal isOpen={isFaqOpen} onClose={() => setIsFaqOpen(false)} />
+
+      {/* Indicador de Modo Offline (PWA) */}
+      <OfflineIndicator />
 
     </div>
   );
