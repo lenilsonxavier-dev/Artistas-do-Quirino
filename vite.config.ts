@@ -22,7 +22,7 @@ export default defineConfig(() => {
         manifest: {
           id: '/',
           name: 'Pequenos Artistas do Quirino',
-          short_name: 'Quirino Arte',
+          short_name: 'Arte Quirino',
           description: 'Espaço virtual de arte e aprendizado para os alunos da EMEIEF Osvaldo Quirino Simões.',
           theme_color: '#001858',
           background_color: '#fef6e4',

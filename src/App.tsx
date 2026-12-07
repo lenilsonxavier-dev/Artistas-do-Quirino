@@ -717,48 +717,42 @@ export default function App() {
 
       {/* ========== TELA WEBVIEW PORTINARI (LAZY LOAD IFRAME) ========== */}
       {activeScreen === "webviewScreen" && (
-        <div id="webviewScreen" className="fixed inset-0 flex flex-col bg-[#16213e] z-[9990]">
-          <div className="h-14 bg-[#16213e] border-b border-[#ffd700]/40 px-3 sm:px-5 flex items-center justify-between gap-2 shrink-0 shadow-md">
-            <button
-              className="px-3.5 py-2 rounded-full bg-[#ffde59] hover:bg-[#ffe066] active:scale-95 text-[#001858] font-bold text-sm shadow transition flex items-center gap-1.5 cursor-pointer"
-              onClick={fecharWebView}
-              title="Voltar ao Menu"
+        <div id="webviewScreen" className="fixed inset-0 bg-[#1a1a2e] z-[9990]">
+          {/* Botão flutuante redondo para voltar, sem ocupar espaço de barra */}
+          <button 
+            className="absolute top-4 left-4 z-50 bg-[#ffde59] hover:bg-[#ffe066] active:scale-95 text-[#001858] p-3 rounded-full font-bold shadow-lg transition flex items-center justify-center cursor-pointer border-2 border-white"
+            onClick={fecharWebView}
+            title="Voltar ao Menu"
+          >
+            <ArrowLeft size={22} />
+          </button>
+
+          {/* Botões flutuantes para abrir em aba direta ou atualizar o app Candinho */}
+          <div className="absolute top-4 right-4 z-50 flex items-center gap-2">
+            <a
+              href="https://candinho-20.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-white/95 hover:bg-white active:scale-95 text-[#001858] p-3 rounded-full font-bold shadow-lg transition flex items-center justify-center cursor-pointer border-2 border-white"
+              title="Abrir Candinho em tela direta (caso o microfone esteja bloqueado)"
             >
-              <ArrowLeft size={18} />
-              <span>Voltar</span>
+              <ExternalLink size={20} />
+            </a>
+            <button 
+              className="bg-[#ffde59] hover:bg-[#ffe066] active:scale-95 text-[#001858] p-3 rounded-full font-bold shadow-lg transition flex items-center justify-center cursor-pointer border-2 border-white"
+              onClick={recarregarWebView}
+              title="Atualizar Candinho"
+            >
+              <RotateCw size={22} />
             </button>
-
-            <span className="text-white font-bold text-sm sm:text-base truncate">
-              🎨 Candinho — Artista Amigo
-            </span>
-
-            <div className="flex items-center gap-2 shrink-0">
-              <a
-                href="https://candinho-20.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-3 py-2 rounded-full bg-white/15 hover:bg-white/25 active:scale-95 text-white font-semibold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer border border-white/20"
-                title="Abrir Candinho diretamente em outra aba"
-              >
-                <ExternalLink size={16} />
-                <span className="hidden sm:inline">Abrir fora</span>
-              </a>
-              <button
-                className="p-2 rounded-full bg-[#ffde59] hover:bg-[#ffe066] active:scale-95 text-[#001858] font-bold shadow transition flex items-center justify-center cursor-pointer"
-                onClick={recarregarWebView}
-                title="Atualizar Candinho"
-              >
-                <RotateCw size={18} />
-              </button>
-            </div>
           </div>
 
-          <div className="flex-1 w-full overflow-hidden bg-[#1a1a2e]">
+          <div className="absolute inset-0 w-full h-full bg-[#1a1a2e]">
             {activeScreen === "webviewScreen" && activeWebViewType === "candinhoportinari" && (
-              <iframe
+              <iframe 
                 key={webViewKey}
-                id="webviewFrame"
-                src={`https://candinho-20.vercel.app/?v=${webViewKey}`}
+                id="webviewFrame" 
+                src={`https://candinho-20.vercel.app/?v=${webViewKey}`} 
                 className="w-full h-full border-none"
                 allow="microphone *; camera *; autoplay *; clipboard-write *; fullscreen *; speaker-selection *"
                 allowFullScreen
