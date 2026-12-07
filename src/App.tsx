@@ -14,7 +14,8 @@ import {
   CheckCircle,
   HelpCircle,
   ExternalLink,
-  Music
+  Music,
+  RotateCw
 } from "lucide-react";
 import { desafios, Desafio } from "./data/desafios";
 import { jogosOnlineLista, Jogo } from "./data/jogos";
@@ -33,6 +34,7 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [activeJogoUrl, setActiveJogoUrl] = useState<string>("");
   const [activeWebViewType, setActiveWebViewType] = useState<string>("");
+  const [webViewKey, setWebViewKey] = useState<number>(() => Date.now());
 
   // Refs de áudio e vídeo para controle preciso e seguro
   const curAudioRef = useRef<HTMLAudioElement | null>(null);
@@ -286,8 +288,13 @@ export default function App() {
   };
 
   const abrirWebView = (tipo: string) => {
+    setWebViewKey(Date.now());
     setActiveWebViewType(tipo);
     setActiveScreen("webviewScreen");
+  };
+
+  const recarregarWebView = () => {
+    setWebViewKey(Date.now());
   };
 
   const fecharWebView = () => {
@@ -716,12 +723,24 @@ export default function App() {
             <ArrowLeft size={22} />
           </button>
 
+          {/* Botão flutuante para atualizar o app Candinho */}
+          <button 
+            className="absolute top-4 right-4 z-50 bg-[#ffde59] hover:bg-[#ffe066] active:scale-95 text-[#001858] p-3 rounded-full font-bold shadow-lg transition flex items-center justify-center cursor-pointer border-2 border-white"
+            onClick={recarregarWebView}
+            title="Atualizar Candinho"
+          >
+            <RotateCw size={22} />
+          </button>
+
           <div className="absolute inset-0 w-full h-full bg-white">
             {activeScreen === "webviewScreen" && activeWebViewType === "candinhoportinari" && (
               <iframe 
+                key={webViewKey}
                 id="webviewFrame" 
-                src="https://candinho-20.vercel.app/" 
+                src={`https://candinho-20.vercel.app/?v=${webViewKey}`} 
                 className="w-full h-full border-none"
+                allow="microphone; camera; autoplay; clipboard-write; fullscreen; speaker-selection"
+                allowFullScreen
               />
             )}
           </div>
